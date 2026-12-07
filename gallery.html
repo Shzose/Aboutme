@@ -1,0 +1,1626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="SHAZSTELLAR">
+<title>The Enchanted Storybook | SHAZSTELLAR</title>
+
+<!-- EXISTING WEBSITE CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ==================================================
+   SHAZSTELLAR - ENCHANTED STORYBOOK
+   SELF CONTAINED GALLERY DESIGN
+================================================== */
+
+:root {
+    --book-purple: #261637;
+    --book-deep: #120b20;
+    --book-lavender: #dcbaff;
+    --book-pink: #f0d1f5;
+    --book-gold: #e9c994;
+    --book-white: #fffaff;
+}
+
+.gallery-page {
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--book-white);
+    background:
+        radial-gradient(ellipse at 50% 25%, rgba(130,83,180,.20), transparent 48%),
+        radial-gradient(ellipse at 10% 75%, rgba(91,61,150,.12), transparent 35%),
+        #0b0715;
+    position: relative;
+}
+
+.gallery-page * {
+    box-sizing: border-box;
+}
+
+.gallery-page button {
+    font-family: inherit;
+}
+
+.gallery-page .gallery-container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+.gallery-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(13,8,27,.94);
+    border-bottom: 1px solid rgba(220,186,255,.12);
+    backdrop-filter: blur(18px);
+}
+
+.gallery-navbar {
+    width: min(1450px, 96%);
+    min-height: 88px;
+    margin: auto;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gallery-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.gallery-logo-symbol {
+    font-size: 34px;
+    color: #e3c0ff;
+    text-shadow: 0 0 18px #bd8bed;
+}
+
+.gallery-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+}
+
+.gallery-nav-links a {
+    color: rgba(255,255,255,.82);
+    text-decoration: none;
+    font-size: 13px;
+    position: relative;
+    padding: 10px 0;
+    transition: .3s ease;
+}
+
+.gallery-nav-links a:hover,
+.gallery-nav-links a.active {
+    color: white;
+}
+
+.gallery-nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #d9aaff;
+    box-shadow: 0 0 12px #d9aaff;
+}
+
+.gallery-contact {
+    padding: 13px 22px;
+    border-radius: 40px;
+    background: linear-gradient(120deg,#f6e9ff,#d6b5ec);
+    color: #241532;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.gallery-menu-toggle {
+    display: none;
+    border: 1px solid rgba(220,186,255,.3);
+    background: rgba(255,255,255,.06);
+    color: white;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.story-hero {
+    text-align: center;
+    position: relative;
+    padding: 75px 20px 20px;
+    z-index: 2;
+}
+
+.story-hero-label {
+    color: var(--book-lavender);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.story-hero h1 {
+    font-size: clamp(38px,6vw,72px);
+    line-height: 1.1;
+    margin: 20px 0;
+    color: white;
+    letter-spacing: -2px;
+}
+
+.story-hero h1 span {
+    background: linear-gradient(100deg,#d9aaff,#f2c9ed,#a9caff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.story-hero-description {
+    max-width: 620px;
+    margin: auto;
+    color: rgba(255,255,255,.72);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* FLOATING STARS */
+
+.story-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.story-stars span {
+    position: absolute;
+    color: #e4c4ff;
+    font-size: 20px;
+    text-shadow: 0 0 15px #c58cf5;
+    animation: storyFloat 5s ease-in-out infinite;
+}
+
+.story-stars span:nth-child(1) { top: 12%; left: 12%; }
+.story-stars span:nth-child(2) { top: 35%; right: 12%; animation-delay: 1s; }
+.story-stars span:nth-child(3) { top: 65%; left: 20%; animation-delay: 2s; }
+.story-stars span:nth-child(4) { top: 80%; right: 18%; animation-delay: 1.5s; }
+.story-stars span:nth-child(5) { top: 20%; right: 35%; animation-delay: .5s; }
+.story-stars span:nth-child(6) { top: 75%; left: 48%; animation-delay: 2.5s; }
+
+@keyframes storyFloat {
+    0%,100% { transform: translateY(0) scale(.8); opacity: .4; }
+    50% { transform: translateY(-13px) scale(1.2); opacity: 1; }
+}
+
+/* BOOK STAGE */
+
+.storybook-stage {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 15px 65px;
+    perspective: 1600px;
+}
+
+.storybook {
+    position: relative;
+    width: min(490px,88vw);
+    height: 330px;
+    transform-style: preserve-3d;
+    transition: transform .8s ease;
+    filter: drop-shadow(0 25px 35px rgba(0,0,0,.4));
+}
+
+/* BOOK COVER */
+
+.storybook-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(.2,.7,.2,1);
+    border-radius: 8px 18px 18px 8px;
+    background:
+        radial-gradient(circle at 50% 35%,rgba(224,185,255,.25),transparent 48%),
+        linear-gradient(135deg,#75518d,#362047 55%,#20122f);
+    border: 3px solid rgba(235,207,255,.7);
+    box-shadow: inset 0 0 30px rgba(255,255,255,.09);
+    backface-visibility: hidden;
+}
+
+.storybook-cover::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(239,211,255,.5);
+    border-radius: 5px 12px 12px 5px;
+    pointer-events: none;
+}
+
+.storybook-cover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    background: linear-gradient(90deg,rgba(0,0,0,.35),transparent);
+    border-radius: 7px 0 0 7px;
+}
+
+.storybook-cover-inner {
+    position: absolute;
+    inset: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.storybook-cover-star {
+    font-size: 35px;
+    color: var(--book-gold);
+    text-shadow: 0 0 20px #f0caff;
+    margin-bottom: 12px;
+}
+
+.storybook-cover-inner > p {
+    color: #f0d9ff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.storybook-cover-inner h2 {
+    font-family: Georgia,serif;
+    font-size: 35px;
+    line-height: 1.25;
+    color: white;
+    margin: 15px 0;
+}
+
+.storybook-cover-inner h2 span {
+    display: block;
+    color: #e6c3ff;
+    font-style: italic;
+}
+
+.storybook-cover-divider {
+    width: 65%;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#f2d5ff,transparent);
+    margin: 10px 0;
+}
+
+.storybook-cover-bottom {
+    color: var(--book-gold);
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+.storybook-cover-inner button {
+    position: absolute;
+    bottom: -57px;
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: linear-gradient(120deg,#d6b1f4,#9565c9);
+    color: #241532;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(210,160,255,.25);
+    transition: .3s ease;
+    backface-visibility: hidden;
+}
+
+.storybook-cover-inner button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(210,160,255,.55);
+}
+
+/* BOOK PAGES BEHIND COVER */
+
+.storybook-pages {
+    position: absolute;
+    inset: 5px -12px -7px 9px;
+    z-index: 1;
+    border-radius: 5px 15px 15px 5px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #e8d9ed 0px,
+            #e8d9ed 3px,
+            #d8c7e1 4px
+        );
+    box-shadow: 8px 12px 20px rgba(0,0,0,.4);
+}
+
+/* OPEN BOOK */
+
+.storybook.open {
+    width: min(1050px,95vw);
+    height: 580px;
+    filter: drop-shadow(0 25px 40px rgba(0,0,0,.5));
+}
+
+.storybook.open .storybook-cover {
+    transform: rotateY(-175deg);
+    pointer-events: none;
+}
+
+.storybook-spread {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.8);
+    transition: opacity .8s ease,transform .8s ease;
+    transform-origin: center;
+    border-radius: 9px 18px 18px 9px;
+    overflow: hidden;
+    background: #e8d9ed;
+    box-shadow: 0 20px 45px rgba(0,0,0,.4);
+}
+
+.storybook.open .storybook-spread {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition-delay: .7s;
+}
+
+/* BOOK SPINE */
+
+.storybook-spread::before {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 18px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg,rgba(0,0,0,.15),rgba(255,255,255,.35),rgba(0,0,0,.12));
+    pointer-events: none;
+}
+
+/* LEFT PAGE */
+
+.story-page {
+    position: relative;
+    min-width: 0;
+    padding: 35px 32px;
+    overflow: hidden;
+    color: #382445;
+    background:
+        radial-gradient(circle at 50% 40%,rgba(220,180,245,.2),transparent 60%),
+        linear-gradient(135deg,#f5eaf7,#e7d8ed);
+}
+
+.story-page-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(90deg,#e5d5e9,#f5eaf7 12%,#f1e5f4);
+}
+
+.story-page-label {
+    color: #9167a5;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    font-weight: 900;
+}
+
+.story-page-decoration {
+    color: #a477b7;
+    font-size: 35px;
+    margin: 30px 0 15px;
+    text-shadow: 0 0 12px rgba(165,115,200,.3);
+}
+
+.story-page-chapter {
+    color: #a477b7;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.story-page-left h2 {
+    color: #382445;
+    font-family: Georgia,serif;
+    font-size: clamp(25px,3vw,39px);
+    line-height: 1.2;
+    margin: 17px 0;
+}
+
+.story-page-description {
+    color: #695477;
+    font-family: Georgia,serif;
+    font-size: 12px;
+    line-height: 2;
+    max-width: 380px;
+}
+
+.story-page-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 32px;
+    color: #9b7ba9;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+}
+
+/* RIGHT PAGE */
+
+.story-page-right {
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(90deg,#f1e5f4,#f8f0f8 8%,#f5eaf7);
+}
+
+.story-page-right-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #9065a4;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(120,80,145,.2);
+}
+
+.story-page-right-heading span:last-child {
+    font-size: 19px;
+    color: #a477b7;
+}
+
+.story-photo-area {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    padding: 20px 0;
+    overflow-y: auto;
+    align-content: start;
+}
+
+.story-photo-card {
+    min-width: 0;
+    margin: 0;
+    padding: 7px;
+    background: #fffaff;
+    border-radius: 5px;
+    box-shadow: 0 5px 14px rgba(60,30,75,.15);
+    cursor: pointer;
+    transition: transform .3s ease;
+}
+
+.story-photo-card:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.story-photo-card img {
+    width: 100%;
+    height: 140px;
+    display: block;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.story-photo-card figcaption {
+    text-align: center;
+    padding: 8px 3px 3px;
+    color: #654b75;
+    font-family: Georgia,serif;
+    font-size: 9px;
+}
+
+.story-empty {
+    grid-column: 1/-1;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px dashed rgba(130,85,155,.35);
+    border-radius: 12px;
+    color: #856594;
+    padding: 20px;
+}
+
+.story-empty span {
+    font-size: 38px;
+    color: #ad86c2;
+}
+
+.story-empty h3 {
+    font-family: Georgia,serif;
+    font-size: 18px;
+    margin: 12px 0 7px;
+    color: #634477;
+}
+
+.story-empty p {
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* PAGE NAVIGATION */
+
+.story-page-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(120,80,145,.2);
+}
+
+.story-page-controls button {
+    padding: 9px 13px;
+    color: #68477d;
+    background: rgba(160,115,185,.12);
+    border: 1px solid rgba(130,85,155,.25);
+    border-radius: 25px;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.story-page-controls button:hover:not(:disabled) {
+    background: rgba(160,115,185,.28);
+}
+
+.story-page-controls button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.story-page-controls span {
+    color: #8b6a9c;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+/* TURNING ANIMATION */
+
+.storybook-spread.turn-next .story-page-right {
+    animation: turnRight .75s ease;
+}
+
+.storybook-spread.turn-previous .story-page-left {
+    animation: turnLeft .75s ease;
+}
+
+@keyframes turnRight {
+    0% { transform: rotateY(0); filter: brightness(1); }
+    40% { transform: rotateY(-16deg); filter: brightness(.8); }
+    100% { transform: rotateY(0); filter: brightness(1); }
+}
+
+@keyframes turnLeft {
+    0% { transform: rotateY(0); filter: brightness(1); }
+    40% { transform: rotateY(16deg); filter: brightness(.8); }
+    100% { transform: rotateY(0); filter: brightness(1); }
+}
+
+/* CLOSE BOOK */
+
+.storybook-close {
+    display: none;
+    margin: 30px auto 0;
+    padding: 12px 23px;
+    border-radius: 30px;
+    background: rgba(180,130,220,.15);
+    color: white;
+    border: 1px solid rgba(220,186,255,.4);
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.storybook-close.visible {
+    display: block;
+}
+
+.story-instruction {
+    color: #d9baff;
+    text-align: center;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* PHOTO LIGHTBOX */
+
+.story-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .3s ease;
+}
+
+.story-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.story-lightbox-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,3,15,.94);
+    backdrop-filter: blur(12px);
+}
+
+.story-lightbox-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    text-align: center;
+}
+
+.story-lightbox-inner img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+
+.story-lightbox-inner p {
+    color: #e3c0ff;
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+.story-lightbox-close {
+    position: absolute;
+    right: 0;
+    top: -45px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(225,194,255,.4);
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+.gallery-footer {
+    padding: 45px 20px 25px;
+    border-top: 1px solid rgba(220,186,255,.15);
+    background: rgba(10,6,19,.8);
+}
+
+.gallery-footer-inner {
+    width: min(1150px,92%);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.gallery-footer-brand h3 {
+    color: white;
+    font-size: 23px;
+}
+
+.gallery-footer-brand p {
+    color: rgba(255,255,255,.6);
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.gallery-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.gallery-footer-links a {
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.gallery-footer-links a:hover {
+    color: #dfbaff;
+}
+
+.gallery-footer-bottom {
+    width: min(1150px,92%);
+    margin: 25px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(220,186,255,.12);
+    color: rgba(255,255,255,.45);
+    font-size: 9px;
+}
+
+/* BACK TO TOP */
+
+.gallery-back-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 990;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(225,194,255,.5);
+    background: linear-gradient(135deg,#a477dc,#7044b2);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,.3);
+    transition: .3s ease;
+}
+
+.gallery-back-top:hover {
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .gallery-navbar {
+        flex-wrap: wrap;
+    }
+
+    .gallery-nav-links {
+        gap: 14px;
+    }
+
+    .storybook.open {
+        width: 95vw;
+        height: 550px;
+    }
+
+    .story-page {
+        padding: 25px 22px;
+    }
+}
+
+@media(max-width:650px) {
+    .gallery-navbar {
+        min-height: 72px;
+        padding: 12px;
+    }
+
+    .gallery-logo {
+        font-size: 19px;
+    }
+
+    .gallery-logo-symbol {
+        font-size: 27px;
+    }
+
+    .gallery-menu-toggle {
+        display: block;
+    }
+
+    .gallery-nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 10px;
+        order: 5;
+        background: rgba(35,22,51,.98);
+        border-radius: 14px;
+    }
+
+    .gallery-nav-links.mobile-open {
+        display: flex;
+    }
+
+    .gallery-nav-links a {
+        padding: 12px;
+    }
+
+    .gallery-contact {
+        font-size: 10px;
+        padding: 10px 13px;
+    }
+
+    .story-hero {
+        padding-top: 55px;
+    }
+
+    .storybook-stage {
+        min-height: 430px;
+    }
+
+    .storybook {
+        width: 280px;
+        height: 200px;
+    }
+
+    .storybook-cover-inner h2 {
+        font-size: 26px;
+    }
+
+    .storybook.open {
+        width: 96vw;
+        height: 650px;
+    }
+
+    .storybook-spread {
+        grid-template-columns: 1fr;
+        grid-template-rows: .85fr 1.15fr;
+        overflow-y: auto;
+    }
+
+    .storybook-spread::before {
+        display: none;
+    }
+
+    .story-page {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .story-page-left {
+        border-bottom: 2px solid rgba(120,80,145,.2);
+    }
+
+    .story-page-decoration {
+        margin: 10px 0;
+        font-size: 25px;
+    }
+
+    .story-page-left h2 {
+        font-size: 25px;
+        margin: 8px 0;
+    }
+
+    .story-page-description {
+        font-size: 10px;
+    }
+
+    .story-page-footer {
+        display: none;
+    }
+
+    .story-photo-area {
+        max-height: 210px;
+        padding: 12px 0;
+    }
+
+    .story-photo-card img {
+        height: 95px;
+    }
+
+    .gallery-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gallery-back-top {
+        width: 42px;
+        height: 42px;
+        right: 14px;
+        bottom: 15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .story-stars span {
+        animation: none !important;
+    }
+
+    .gallery-page * {
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     NAVIGATION
+========================================== -->
+
+<header class="gallery-header">
+
+    <nav class="gallery-navbar">
+
+        <a href="index.html" class="gallery-logo">
+            <span class="gallery-logo-symbol">✦</span>
+            <span>SHAZSTELLAR</span>
+        </a>
+
+        <button type="button"
+                class="gallery-menu-toggle"
+                id="galleryMenuToggle"
+                aria-label="Open navigation">
+            ☰
+        </button>
+
+        <div class="gallery-nav-links" id="galleryNavLinks">
+
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="experience.html">Experience</a>
+            <a href="education.html">Education</a>
+            <a href="family.html">Family</a>
+            <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+
+        </div>
+
+        <a href="index.html#contact" class="gallery-contact">
+            Contact Me ↗
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- ==========================================
+     GALLERY MAIN
+========================================== -->
+
+<main class="gallery-page">
+
+    <div class="story-stars" aria-hidden="true">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>⋆</span>
+        <span>✧</span>
+        <span>✦</span>
+    </div>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="story-hero">
+
+        <p class="story-hero-label">
+            A JOURNEY THROUGH MY UNIVERSE
+        </p>
+
+        <h1>
+            Once Upon a
+            <span>Memory.</span>
+        </h1>
+
+        <p class="story-hero-description">
+            Somewhere between yesterday and today,
+            a thousand little memories live inside
+            the pages of my story.
+        </p>
+
+    </section>
+
+
+    <!-- BOOK -->
+
+    <section class="storybook-stage">
+
+        <div class="storybook" id="storybook">
+
+            <!-- FRONT COVER -->
+
+            <div class="storybook-cover" id="storybookCover">
+
+                <div class="storybook-cover-inner">
+
+                    <span class="storybook-cover-star">✦</span>
+
+                    <p>THE PERSONAL COLLECTION OF</p>
+
+                    <h2>
+                        My Little
+                        <span>Universe</span>
+                    </h2>
+
+                    <div class="storybook-cover-divider"></div>
+
+                    <p>MEMORIES · PEOPLE · MOMENTS</p>
+
+                    <span class="storybook-cover-bottom">✧</span>
+
+                    <button type="button" id="storybookOpen">
+                        Open My Storybook ✦
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPEN TWO-PAGE BOOK -->
+
+            <div class="storybook-spread" id="storybookSpread">
+
+                <div class="story-page story-page-left">
+
+                    <p class="story-page-label">
+                        SHAZSTELLAR · MY PERSONAL STORY
+                    </p>
+
+                    <div class="story-page-decoration">✦</div>
+
+                    <span class="story-page-chapter"
+                          id="storyChapterNumber">
+                        CHAPTER 01
+                    </span>
+
+                    <h2 id="storyChapterTitle">
+                        The Beginning
+                    </h2>
+
+                    <p class="story-page-description"
+                       id="storyChapterDescription">
+                        Every beautiful story starts somewhere.
+                        These are the memories that began mine.
+                    </p>
+
+                    <div class="story-page-footer">
+                        A LITTLE PIECE OF MY UNIVERSE
+                    </div>
+
+                </div>
+
+
+                <div class="story-page story-page-right">
+
+                    <div class="story-page-right-heading">
+
+                        <span id="storyPageLabel">
+                            CHILDHOOD MEMORIES
+                        </span>
+
+                        <span>✧</span>
+
+                    </div>
+
+                    <div class="story-photo-area"
+                         id="storyPhotoArea">
+
+                        <div class="story-empty">
+                            <span>✦</span>
+                            <h3>Memories Await</h3>
+                            <p>
+                                This chapter will soon
+                                hold its photographs.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="story-page-controls">
+
+                        <button type="button"
+                                id="storyPrevious"
+                                disabled>
+                            ← Previous
+                        </button>
+
+                        <span id="storyPageCount">01 / 06</span>
+
+                        <button type="button" id="storyNext">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <p class="story-instruction" id="storyInstruction">
+            ✦ OPEN THE BOOK TO DISCOVER YOUR MEMORIES ✦
+        </p>
+
+        <button type="button"
+                class="storybook-close"
+                id="storybookClose">
+            Close My Storybook ↗
+        </button>
+
+    </section>
+
+
+    <!-- PHOTO LIGHTBOX -->
+
+    <div class="story-lightbox"
+         id="storyLightbox"
+         aria-hidden="true">
+
+        <div class="story-lightbox-overlay"
+             id="storyLightboxOverlay"></div>
+
+        <div class="story-lightbox-inner">
+
+            <button type="button"
+                    class="story-lightbox-close"
+                    id="storyLightboxClose">
+                &times;
+            </button>
+
+            <img id="storyLightboxImage"
+                 src=""
+                 alt="Memory photograph">
+
+            <p id="storyLightboxCaption"></p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer class="gallery-footer">
+
+    <div class="gallery-footer-inner">
+
+        <div class="gallery-footer-brand">
+
+            <h3>✦ SHAZSTELLAR</h3>
+
+            <p>A Glimpse Into My Universe.</p>
+
+            <p>Dream. Create. Grow.</p>
+
+        </div>
+
+        <div class="gallery-footer-links">
+
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="experience.html">Experience</a>
+            <a href="education.html">Education</a>
+            <a href="family.html">Family</a>
+            <a href="gallery.html">Gallery</a>
+
+        </div>
+
+    </div>
+
+    <div class="gallery-footer-bottom">
+        © 2026 SHAZSTELLAR. All Rights Reserved.
+        Designed & Created by SHAZSTELLAR.
+    </div>
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<button type="button"
+        class="gallery-back-top"
+        id="galleryBackTop"
+        aria-label="Back to top">
+    ↑
+</button>
+
+
+<!-- ==========================================
+     GALLERY JAVASCRIPT
+========================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const book = document.getElementById("storybook");
+    const openButton = document.getElementById("storybookOpen");
+    const closeButton = document.getElementById("storybookClose");
+    const instruction = document.getElementById("storyInstruction");
+
+    const chapterTitle = document.getElementById("storyChapterTitle");
+    const chapterNumber = document.getElementById("storyChapterNumber");
+    const chapterDescription = document.getElementById("storyChapterDescription");
+    const pageLabel = document.getElementById("storyPageLabel");
+
+    const photoArea = document.getElementById("storyPhotoArea");
+
+    const previousButton = document.getElementById("storyPrevious");
+    const nextButton = document.getElementById("storyNext");
+    const pageCount = document.getElementById("storyPageCount");
+
+    const lightbox = document.getElementById("storyLightbox");
+    const lightboxImage = document.getElementById("storyLightboxImage");
+    const lightboxCaption = document.getElementById("storyLightboxCaption");
+
+    
+
+const chapters = [
+
+    {
+        title: "The Beginning",
+        label: "CHILDHOOD MEMORIES",
+        description:
+            "Every beautiful story starts somewhere. These are the little moments from my childhood that will always hold a special place in my heart.",
+        photos: [
+            {
+                src: "images/memory-childhood-01.jpg",
+                caption: "Little Me · Memory 01"
+            },
+            {
+                src: "images/memory-childhood-02.jpg",
+                caption: "Little Me · Memory 02"
+            },
+            {
+                src: "images/memory-childhood-03.jpg",
+                caption: "Little Me · Memory 03"
+            }
+        ]
+    },
+
+    {
+        title: "My People",
+        label: "FAMILY & FRIENDSHIP",
+        description:
+            "The people who made my journey meaningful. My family, my sisters and the friends who became family.",
+        photos: [
+            {
+                src: "images/memory-people-01.jpg",
+                caption: "My Family · My Home"
+            },
+            {
+                src: "images/memory-people-02.jpg",
+                caption: "My Sister · My Forever Friend"
+            },
+            {
+                src: "images/memory-people-03.jpg",
+                caption: "Friends Who Became Family"
+            }
+        ]
+    },
+
+    {
+        title: "Campus Chronicles",
+        label: "UNIVERSITY LIFE",
+        description:
+            "A new chapter filled with university experiences, friendships, activities and unforgettable moments.",
+        photos: [
+            {
+                src: "images/memory-campus-01.jpg",
+                caption: "UiTM Life · Memory 01"
+            },
+            {
+                src: "images/memory-campus-02.jpg",
+                caption: "Campus Activities · Memory 02"
+            },
+            {
+                src: "images/memory-campus-03.jpg",
+                caption: "Leadership & Memories · Memory 03"
+            }
+        ]
+    }
+
+];
+
+
+    let currentChapter = 0;
+    let touchStartX = 0;
+    let isAnimating = false;
+
+
+    /* OPEN BOOK */
+
+    openButton.addEventListener("click", function () {
+
+        book.classList.add("open");
+
+        openButton.disabled = true;
+
+        closeButton.classList.add("visible");
+
+        instruction.textContent =
+            "✦ YOUR MEMORY BOOK IS OPEN · TURN THE PAGES ✦";
+
+        renderChapter(0);
+
+    });
+
+
+    /* RENDER CHAPTER */
+
+    function renderChapter(index, direction) {
+
+        if (index < 0 || index >= chapters.length || isAnimating) return;
+
+        isAnimating = true;
+
+        currentChapter = index;
+
+        const chapter = chapters[index];
+
+        chapterTitle.textContent = chapter.title;
+
+        chapterNumber.textContent =
+            "CHAPTER " + String(index + 1).padStart(2, "0");
+
+        chapterDescription.textContent = chapter.description;
+
+        pageLabel.textContent = chapter.label;
+
+        pageCount.textContent =
+            String(index + 1).padStart(2, "0") +
+            " / " +
+            String(chapters.length).padStart(2, "0");
+
+        previousButton.disabled = index === 0;
+
+        nextButton.disabled = index === chapters.length - 1;
+
+        photoArea.innerHTML = "";
+
+        if (!chapter.photos.length) {
+
+            photoArea.innerHTML = `
+                <div class="story-empty">
+                    <span>✦</span>
+                    <h3>Memories Await</h3>
+                    <p>
+                        This chapter will soon
+                        hold its photographs.
+                    </p>
+                </div>
+            `;
+
+        } else {
+
+            chapter.photos.forEach(function(photo) {
+
+                const figure = document.createElement("figure");
+                figure.className = "story-photo-card";
+
+                const image = document.createElement("img");
+                image.src = photo.src;
+                image.alt = photo.caption;
+                image.loading = "lazy";
+
+                const caption = document.createElement("figcaption");
+                caption.textContent = photo.caption;
+
+                figure.appendChild(image);
+                figure.appendChild(caption);
+
+                figure.addEventListener("click", function() {
+                    openLightbox(photo.src, photo.caption);
+                });
+
+                photoArea.appendChild(figure);
+
+            });
+
+        }
+
+        const spread = document.getElementById("storybookSpread");
+
+        spread.classList.remove("turn-next", "turn-previous");
+
+        void spread.offsetWidth;
+
+        if (direction === "next") {
+            spread.classList.add("turn-next");
+        }
+
+        if (direction === "previous") {
+            spread.classList.add("turn-previous");
+        }
+
+        setTimeout(function() {
+            spread.classList.remove("turn-next", "turn-previous");
+            isAnimating = false;
+        }, 780);
+
+    }
+
+
+    /* NEXT / PREVIOUS */
+
+    nextButton.addEventListener("click", function() {
+        if (currentChapter < chapters.length - 1) {
+            renderChapter(currentChapter + 1, "next");
+        }
+    });
+
+    previousButton.addEventListener("click", function() {
+        if (currentChapter > 0) {
+            renderChapter(currentChapter - 1, "previous");
+        }
+    });
+
+
+    /* CLOSE BOOK */
+
+    closeButton.addEventListener("click", function() {
+
+        book.classList.remove("open");
+
+        closeButton.classList.remove("visible");
+
+        openButton.disabled = false;
+
+        instruction.textContent =
+            "✦ OPEN THE BOOK TO DISCOVER YOUR MEMORIES ✦";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* SWIPE PAGE NAVIGATION */
+
+    const spread = document.getElementById("storybookSpread");
+
+    spread.addEventListener("touchstart", function(event) {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    spread.addEventListener("touchend", function(event) {
+
+        const difference =
+            event.changedTouches[0].screenX - touchStartX;
+
+        if (Math.abs(difference) < 55) return;
+
+        if (difference < 0 && currentChapter < chapters.length - 1) {
+            renderChapter(currentChapter + 1, "next");
+        }
+
+        if (difference > 0 && currentChapter > 0) {
+            renderChapter(currentChapter - 1, "previous");
+        }
+
+    }, { passive: true });
+
+
+    /* KEYBOARD NAVIGATION */
+
+    document.addEventListener("keydown", function(event) {
+
+        if (lightbox.classList.contains("active")) {
+            if (event.key === "Escape") closeLightbox();
+            return;
+        }
+
+        if (!book.classList.contains("open")) return;
+
+        if (event.key === "ArrowRight" &&
+            currentChapter < chapters.length - 1) {
+            renderChapter(currentChapter + 1, "next");
+        }
+
+        if (event.key === "ArrowLeft" && currentChapter > 0) {
+            renderChapter(currentChapter - 1, "previous");
+        }
+
+        if (event.key === "Escape") {
+            closeButton.click();
+        }
+
+    });
+
+
+    /* PHOTO LIGHTBOX */
+
+    function openLightbox(src, caption) {
+
+        lightboxImage.src = src;
+        lightboxCaption.textContent = caption;
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        lightboxImage.src = "";
+
+        document.body.style.overflow = "";
+
+    }
+
+    document.getElementById("storyLightboxClose")
+        .addEventListener("click", closeLightbox);
+
+    document.getElementById("storyLightboxOverlay")
+        .addEventListener("click", closeLightbox);
+
+
+    /* MOBILE NAVIGATION */
+
+    const menuToggle = document.getElementById("galleryMenuToggle");
+    const navLinks = document.getElementById("galleryNavLinks");
+
+    menuToggle.addEventListener("click", function() {
+
+        navLinks.classList.toggle("mobile-open");
+
+        menuToggle.textContent =
+            navLinks.classList.contains("mobile-open") ? "×" : "☰";
+
+    });
+
+
+    /* BACK TO TOP */
+
+    document.getElementById("galleryBackTop")
+        .addEventListener("click", function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+});
+</script>
+
+</body>
+</html>
